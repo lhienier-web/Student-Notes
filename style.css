@@ -1,0 +1,543 @@
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f5fa;
+    color: #333;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    height: 68px;
+
+    background: linear-gradient(
+        90deg,
+        #3026a8,
+        #2625a2
+    );
+
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Logo */
+
+.logo {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.logo-icon {
+    font-size: 25px;
+}
+
+
+/* Header buttons */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-actions input {
+    width: 220px;
+    height: 38px;
+
+    padding: 0 12px;
+
+    border: none;
+    border-radius: 4px;
+
+    outline: none;
+
+    font-size: 13px;
+}
+
+.header-actions input:focus {
+    box-shadow: 0 0 0 2px rgba(255,255,255,0.4);
+}
+
+
+/* Add button */
+
+.add-btn {
+    height: 38px;
+
+    padding: 0 18px;
+
+    background: #08a847;
+
+    color: white;
+
+    border: none;
+    border-radius: 4px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+}
+
+.add-btn:hover {
+    background: #078e3d;
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+    max-width: 1100px;
+
+    margin: 30px auto;
+
+    padding: 0 20px;
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+.table-card {
+    background: white;
+
+    border: 1px solid #e0e3eb;
+
+    border-radius: 5px;
+
+    overflow-x: auto;
+
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 700px;
+}
+
+
+/* Table header */
+
+thead {
+    background: #fafbfe;
+}
+
+th {
+    text-align: left;
+
+    padding: 16px 14px;
+
+    font-size: 13px;
+
+    color: #555d70;
+
+    font-weight: 600;
+
+    border-bottom: 1px solid #e3e6ed;
+}
+
+
+/* Table cells */
+
+td {
+    padding: 17px 14px;
+
+    font-size: 13px;
+
+    border-bottom: 1px solid #edf0f4;
+
+    color: #444;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover {
+    background: #fafbff;
+}
+
+
+/* Student name */
+
+.student-name {
+    font-weight: 500;
+}
+
+
+/* =========================
+   ACTION BUTTONS
+========================= */
+
+.actions {
+    display: flex;
+
+    gap: 10px;
+}
+
+.edit-btn,
+.delete-btn {
+    width: 29px;
+    height: 29px;
+
+    border: none;
+
+    border-radius: 4px;
+
+    color: white;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+}
+
+
+/* Edit */
+
+.edit-btn {
+    background: #2868d7;
+}
+
+.edit-btn:hover {
+    background: #1e55b7;
+}
+
+
+/* Delete */
+
+.delete-btn {
+    background: #d92f3a;
+}
+
+.delete-btn:hover {
+    background: #b9222d;
+}
+
+
+/* =========================
+   EMPTY STATE
+========================= */
+
+.empty-message {
+    text-align: center;
+
+    padding: 40px;
+
+    color: #888;
+}
+
+
+/* =========================
+   STUDENT COUNT
+========================= */
+
+.student-count {
+    margin-top: 12px;
+
+    font-size: 13px;
+
+    color: #777;
+}
+
+
+/* =========================
+   MODAL
+========================= */
+
+.modal-overlay {
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 1000;
+}
+
+
+/* Show modal */
+
+.modal-overlay.active {
+    display: flex;
+}
+
+
+/* Modal */
+
+.modal {
+    width: 100%;
+
+    max-width: 500px;
+
+    background: white;
+
+    border-radius: 8px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.25);
+
+    animation: modalAnimation 0.2s ease;
+}
+
+
+@keyframes modalAnimation {
+
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MODAL HEADER
+========================= */
+
+.modal-header {
+    background: #3026a8;
+
+    color: white;
+
+    padding: 17px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+}
+
+.modal-header h2 {
+    font-size: 18px;
+
+    font-weight: 500;
+}
+
+.close-btn {
+    background: none;
+
+    border: none;
+
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    line-height: 1;
+}
+
+
+/* =========================
+   FORM
+========================= */
+
+#studentForm {
+    padding: 22px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: #444;
+}
+
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+
+    padding: 10px 12px;
+
+    border: 1px solid #d8dce5;
+
+    border-radius: 4px;
+
+    font-size: 14px;
+
+    outline: none;
+
+    background: white;
+}
+
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #3026a8;
+
+    box-shadow:
+        0 0 0 2px rgba(48, 38, 168, 0.1);
+}
+
+
+.form-group textarea {
+    resize: vertical;
+}
+
+
+/* =========================
+   FORM BUTTONS
+========================= */
+
+.form-buttons {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 22px;
+}
+
+.cancel-btn,
+.save-btn {
+    padding: 10px 18px;
+
+    border: none;
+
+    border-radius: 4px;
+
+    cursor: pointer;
+
+    font-size: 13px;
+}
+
+
+.cancel-btn {
+    background: #e9ebef;
+
+    color: #444;
+}
+
+.cancel-btn:hover {
+    background: #dcdfe5;
+}
+
+
+.save-btn {
+    background: #3026a8;
+
+    color: white;
+}
+
+.save-btn:hover {
+    background: #251d91;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+
+    .header {
+        height: auto;
+
+        padding: 15px;
+
+        flex-direction: column;
+
+        gap: 15px;
+    }
+
+    .header-actions {
+        width: 100%;
+    }
+
+    .header-actions input {
+        flex: 1;
+
+        width: auto;
+    }
+
+    .container {
+        margin-top: 20px;
+
+        padding: 0 10px;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+    .header-actions {
+        flex-direction: column;
+    }
+
+    .header-actions input,
+    .add-btn {
+        width: 100%;
+    }
+
+    .form-buttons {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-btn,
+    .save-btn {
+        width: 100%;
+    }
+}

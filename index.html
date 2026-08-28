@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Notes</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Header -->
+        <header class="header">
+
+            <div class="logo">
+                <span class="logo-icon">🎓</span>
+                <span>Student Notes</span>
+            </div>
+
+            <div class="header-actions">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search student..."
+                >
+
+                <button
+                    class="add-btn"
+                    onclick="openAddModal()"
+                >
+                    + Add Student
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- Main Content -->
+        <main class="container">
+
+            <div class="table-card">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Notes</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTableBody">
+                        <!-- Students will be inserted here -->
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="student-count" id="studentCount">
+                Showing 0 students
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- Add/Edit Modal -->
+    <div
+        class="modal-overlay"
+        id="studentModal"
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <h2 id="modalTitle">
+                    Add Student
+                </h2>
+
+                <button
+                    class="close-btn"
+                    onclick="closeModal()"
+                >
+                    &times;
+                </button>
+
+            </div>
+
+
+            <form id="studentForm">
+
+                <div class="form-group">
+
+                    <label for="studentName">
+                        Student Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="studentName"
+                        placeholder="Enter student name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="studentCourse">
+                        Course
+                    </label>
+
+                    <select
+                        id="studentCourse"
+                        required
+                    >
+
+                        <option value="">
+                            Select course
+                        </option>
+
+                        <option value="BSTM">
+                            BSTM
+                        </option>
+
+                        <option value="BSIS">
+                            BSIS
+                        </option>
+
+                        <option value="BSCRIM">
+                            BSCRIM
+                        </option>
+
+                        <option value="BSE">
+                            BSE
+                        </option>
+                        
+                        <option value="BSA">
+                            BSA
+                        </option>
+
+                        <option value="BSAIS">
+                            BSBAIS
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="studentNotes">
+                        Notes
+                    </label>
+
+                    <textarea
+                        id="studentNotes"
+                        placeholder="Enter notes about the student"
+                        rows="4"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-buttons">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        onclick="closeModal()"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="save-btn"
+                    >
+                        Save Student
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
